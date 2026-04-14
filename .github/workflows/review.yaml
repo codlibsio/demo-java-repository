@@ -1,0 +1,19 @@
+---
+name: AI PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pr-review-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      - name: Run AI PR Review
+        uses: manojshr/ai-pr-review@main
+        with:
+          provider: groq
+          groq_api_key: ${{ secrets.GROQ_API_KEY }}
